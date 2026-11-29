@@ -402,3 +402,10 @@ header {
   background-color: #0d5fa0;
   transform: scale(1.05);
 }
+
+#lista-carrito li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}

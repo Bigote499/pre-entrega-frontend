@@ -33,7 +33,8 @@ function cargarCarrito() {
 
   carrito.forEach((p, index) => {
     const li = document.createElement('li')
-    li.textContent = `${p.nombre} - $${p.precio}`
+    const texto = document.createElement('span')
+    texto.textContent = `${p.nombre} - $ ${Number(p.precio).toLocaleString('es-AR')}`
 
     // Botón eliminar individual
     const btnEliminar = document.createElement('button')
@@ -46,6 +47,7 @@ function cargarCarrito() {
       actualizarTotal()
     })
 
+    li.appendChild(texto)
     li.appendChild(btnEliminar)
     lista.appendChild(li)
   })
@@ -92,6 +94,6 @@ function actualizarTotal() {
   const totalElemento = document.getElementById('total-carrito')
 
   if (totalElemento) {
-    totalElemento.textContent = total.toFixed(2)
+    totalElemento.textContent = `Total: $ ${total.toLocaleString('es-AR')}`
   }
 }
