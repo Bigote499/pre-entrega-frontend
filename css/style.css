@@ -461,3 +461,53 @@ header {
 .carrito-container h2 {
   text-align: center;
 }
+
+.nosotros {
+  max-width: 1200px;
+  margin: 50px auto;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.nosotros .card {
+  width: 300px;
+  min-height: 320px;
+  padding: 25px;
+  background: #fff;
+  color: #333;
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.nosotros .card h2 {
+  color: #0077cc;
+  margin-bottom: 15px;
+}
+
+.nosotros .card ul {
+  text-align: left;
+  padding-left: 20px;
+}
+
+.nosotros .card li {
+  margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+  .nosotros {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nosotros .card {
+    width: 90%;
+    max-width: 350px;
+  }
+}
+
+.nosotros-card {
+  margin: 0 !important;
+}
