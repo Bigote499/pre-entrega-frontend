@@ -404,8 +404,60 @@ header {
 }
 
 #lista-carrito li {
+  list-style: none;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+#lista-carrito {
+  padding-left: 0;
+}
+
+#lista-carrito button {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#lista-carrito button:hover {
+  background-color: #c82333;
+}
+
+#total-carrito {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-top: 20px;
+  color: #ffffff;
+}
+
+#vaciar-carrito {
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#vaciar-carrito:hover {
+  background-color: #e68900;
+}
+
+.carrito-container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.carrito-container h2 {
+  text-align: center;
 }
