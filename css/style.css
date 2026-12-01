@@ -142,8 +142,8 @@ main section:first-of-type video {
 #contacto td[colspan='4'] {
   text-align: center;
   font-weight: bold;
-  background-color: #f0f0f0;
-  color: #333;
+  background-color: #ffc107;
+  color: #000;
 }
 
 h1,
