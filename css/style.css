@@ -48,7 +48,7 @@ footer {
   background: linear-gradient(to right, #0077cc, #00cc99);
   color: white;
   text-align: center;
-  padding: 10px;
+  padding: 20px;
   font-size: 0.9em;
 }
 
@@ -80,14 +80,9 @@ main section:first-of-type video {
   opacity: 1;
 }
 
-#contacto form {
-  display: flex;
-  flex-direction: column;
-  max-width: 400px;
-  margin: 20px auto;
-}
-
-#contacto label {
+#contacto label,
+#contacto p {
+  color: #333;
   margin-top: 10px;
   font-weight: bold;
 }
@@ -144,6 +139,36 @@ main section:first-of-type video {
   font-weight: bold;
   background-color: #ffc107;
   color: #000;
+}
+
+#contacto form {
+  display: flex;
+  flex-direction: column;
+  max-width: 500px;
+  margin: 20px auto;
+
+  background: rgba(255, 255, 255, 0.9);
+
+  padding: 30px;
+  border-radius: 12px;
+
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+#contacto input,
+#contacto textarea {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+.tabla-contacto {
+  width: 95%;
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
 h1,
@@ -290,17 +315,6 @@ hr {
     flex-direction: column;
     align-items: center;
   }
-
-  #contacto form {
-    padding: 15px;
-  }
-
-  #contacto input,
-  #contacto textarea {
-    width: 100%;
-    margin-bottom: 10px;
-    padding: 10px;
-  }
 }
 .card-mes {
   background: #cc5f00; /* rojo fuerte como en tu ejemplo */
@@ -340,7 +354,7 @@ header {
 .logo {
   position: absolute;
   left: 20px; /* logo fijo en la punta izquierda */
-  width: 100px;
+  width: 150px;
   height: auto;
 }
 
@@ -373,8 +387,9 @@ header {
 }
 
 .redes-sociales h3 {
+  font-size: 1.4rem;
   color: white;
-  margin-bottom: 20px;
+  margin-bottom: 25px;
 }
 
 .redes-contenedor {
@@ -506,4 +521,54 @@ header {
 
 .nosotros-card {
   margin: 0 !important;
+}
+
+.hero {
+  text-align: center;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero h2 {
+  color: white;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+}
+
+.btn-hero {
+  display: inline-block;
+  background-color: #ff6b00;
+  color: white;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.btn-hero:hover {
+  color: white;
+  background-color: #e65c00;
+}
+
+.subtitulo-page {
+  text-align: center;
+  color: white;
+  font-size: 1.1rem;
+  margin-top: -10px;
+  margin-bottom: 30px;
+}
+
+#contenedor-internacionales {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1200px;
+  margin: 40px auto;
+  justify-items: center;
 }
