@@ -117,6 +117,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (buscador) {
     buscador.addEventListener('input', () => {
       filtrarOfertas(buscador.value)
+      filtrarDestinos(buscador.value)
     })
   }
 

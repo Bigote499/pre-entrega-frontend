@@ -1,3 +1,4 @@
+let paisesGlobales = []
 document.addEventListener('DOMContentLoaded', () => {
   const boton = document.getElementById('btn-internacionales')
 
@@ -18,9 +19,9 @@ async function cargarDestinos() {
       'https://countries-api.davegarvey.workers.dev/countries',
     )
 
-    const paises = await respuesta.json()
+    paisesGlobales = await respuesta.json()
 
-    renderDestinos(paises.slice(0, 12))
+    renderDestinos(paisesGlobales.slice(0, 12))
   } catch (error) {
     console.error('Error:', error)
   }
@@ -73,4 +74,14 @@ function renderDestinos(paises) {
 
     contenedor.appendChild(tarjeta)
   })
+}
+
+function filtrarDestinos(texto) {
+  const textoBuscado = texto.toLowerCase()
+
+  const paisesFiltrados = paisesGlobales.filter((pais) =>
+    pais.name.toLowerCase().includes(textoBuscado),
+  )
+
+  renderDestinos(paisesFiltrados.slice(0, 12))
 }
