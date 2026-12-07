@@ -1,16 +1,17 @@
+let ofertasGlobales = {}
 async function cargarOfertas() {
   try {
     const respuesta = await fetch('../data/productos.json')
 
-    const ofertasPorMes = await respuesta.json()
+    ofertasGlobales = await respuesta.json()
 
-    renderOfertasPorMes(ofertasPorMes)
+    renderOfertasPorMes(ofertasGlobales)
   } catch (error) {
     console.error('Error al cargar ofertas:', error)
   }
 }
 
-function renderOfertasPorMes(ofertasPorMes) {
+function renderOfertasPorMes(ofertasPorMes, mostrarAbierto = false) {
   const contenedorMeses = document.getElementById('contenedor-meses')
 
   contenedorMeses.innerHTML = ''
@@ -25,7 +26,7 @@ function renderOfertasPorMes(ofertasPorMes) {
 
     const contenedorOfertas = document.createElement('div')
     contenedorOfertas.classList.add('productos')
-    contenedorOfertas.style.display = 'none'
+    contenedorOfertas.style.display = mostrarAbierto ? 'flex' : 'none'
 
     ofertasPorMes[mes].forEach((oferta) => {
       const tarjeta = document.createElement('article')
@@ -91,7 +92,34 @@ function renderOfertasPorMes(ofertasPorMes) {
   }
 }
 
+function filtrarOfertas(texto) {
+  const textoBuscado = texto.toLowerCase()
+
+  const resultado = {}
+
+  for (const mes in ofertasGlobales) {
+    const ofertasFiltradas = ofertasGlobales[mes].filter((oferta) =>
+      oferta.nombre.toLowerCase().includes(textoBuscado),
+    )
+
+    if (ofertasFiltradas.length > 0) {
+      resultado[mes] = ofertasFiltradas
+    }
+  }
+
+  renderOfertasPorMes(resultado, true)
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  cargarOfertas()
+  const buscador = document.getElementById('buscador')
+
+  if (buscador) {
+    buscador.addEventListener('input', () => {
+      filtrarOfertas(buscador.value)
+    })
+  }
+
   document.getElementById('btn-nacionales').addEventListener('click', () => {
     const contenedor = document.getElementById('contenedor-meses')
 
