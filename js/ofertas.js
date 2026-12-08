@@ -4,8 +4,6 @@ async function cargarOfertas() {
     const respuesta = await fetch('../data/productos.json')
 
     ofertasGlobales = await respuesta.json()
-
-    renderOfertasPorMes(ofertasGlobales)
   } catch (error) {
     console.error('Error al cargar ofertas:', error)
   }
@@ -125,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const contenedor = document.getElementById('contenedor-meses')
 
     if (contenedor.innerHTML === '') {
-      cargarOfertas()
+      renderOfertasPorMes(ofertasGlobales)
     } else {
       contenedor.innerHTML = ''
     }

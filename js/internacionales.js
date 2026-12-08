@@ -1,5 +1,6 @@
 let paisesGlobales = []
 document.addEventListener('DOMContentLoaded', () => {
+  cargarDestinos()
   const boton = document.getElementById('btn-internacionales')
 
   boton.addEventListener('click', () => {
@@ -7,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (contenedor.innerHTML === '') {
       cargarDestinos()
+      renderDestinos(paisesGlobales.slice(0, 12))
     } else {
       contenedor.innerHTML = ''
     }
@@ -20,8 +22,6 @@ async function cargarDestinos() {
     )
 
     paisesGlobales = await respuesta.json()
-
-    renderDestinos(paisesGlobales.slice(0, 12))
   } catch (error) {
     console.error('Error:', error)
   }
@@ -54,22 +54,24 @@ function renderDestinos(paises) {
     <p>
       Región: ${pais.region}
     </p>
+    <div class="acciones-card">
 
-    <p class="precio">
-      $${precio.toLocaleString()}
-    </p>
+      <p class="precio">
+        $${precio.toLocaleString()}
+      </p>
 
-    <button
-      class="agregar-carrito"
-      data-id="${pais.code}"
-      data-nombre="${pais.name}"
-      data-precio="${precio}"
-      data-imagen=""
-    >
+      <button
+        class="agregar-carrito"
+        data-id="${pais.code}"
+        data-nombre="${pais.name}"
+        data-precio="${precio}"
+        data-imagen=""
+      >
 
-    Reservar viaje
-      
-    </button>
+      Agregar al carrito
+
+      </button>
+    </div>
   `
 
     contenedor.appendChild(tarjeta)

@@ -66,7 +66,25 @@ function agregarProducto(e) {
   carrito.push(producto)
   localStorage.setItem('carrito', JSON.stringify(carrito))
 
-  alert('Producto agregado al carrito correctamente')
+  const tarjeta = e.target.closest('.producto')
+
+  const mensajeExistente = tarjeta.querySelector('.mensaje-carrito')
+
+  if (mensajeExistente) {
+    mensajeExistente.remove()
+  }
+
+  const mensaje = document.createElement('p')
+
+  mensaje.textContent = '✅ Producto agregado al carrito'
+
+  mensaje.classList.add('mensaje-carrito')
+
+  tarjeta.appendChild(mensaje)
+
+  setTimeout(() => {
+    mensaje.remove()
+  }, 2000)
 
   cargarCarrito()
   actualizarContador()
